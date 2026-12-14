@@ -38,8 +38,9 @@ Společná pravidla knihoven (PHP verze, DressCode, CI, konvence, vydávání) j
 ## Stav projektu
 
 - Vydaná verze **v2.1.1** (tag na `main`, 2026-05-19). Tagy v2.x leží na `main`, větev `release/2.1` neexistuje. Řada 1.x je ve větvi `v1.0` (jméno koliduje s tagem `v1.0`).
-- Na `main` jsou necommitnuté opravy pro **v2.2** (2026-12-14): body A, B a C z analýzy níže kromě remote a vydání. `CHANGELOG.md` sekce 2.2 je „unreleased“. Testy (31) prochází na 8.1–8.4 i s `--prefer-lowest`, PHPStan a DressCode čisté.
-- Zbývá: commit, remote `github-security` (repozitář `flexsyscz/security` na GitHubu existuje, veřejný, výchozí větev `main`), CI zelené, vydání podle `../CLAUDE.md`, ve `framework` zvednout závislost na `^2.2`.
+- Opravy pro **v2.2** (body A, B a C z analýzy níže) jsou ve větvi `fixes-2.2`, PR #1 na GitHubu (2026-12-14), CI zelené. `CHANGELOG.md` sekce 2.2 je „unreleased“.
+- Změny se dělají ve vlastní větvi a do `main` jdou přes pull request na GitHubu.
+- Zbývá: merge PR #1, vydání v2.2 podle `../CLAUDE.md` (datum v `CHANGELOG.md`, tag `v2.2` na `main`, větev `release/2.2`), ve `framework` zvednout závislost na `^2.2`.
 
 ## Analýza kódu (2026-12-14)
 
@@ -74,7 +75,7 @@ Výchozí stav: PHPStan 1 hlásil 4 chyby v atributech a traity neanalyzoval (v 
 3. ✅ PHPStan level 9 pro `src` i `tests`.
 4. ✅ Testy.
 5. ✅ CI, `.gitattributes`, `CHANGELOG.md`, `LICENSE`.
-6. ⏳ Remote `github-security`.
+6. ✅ Remote `github-security` (repozitář `flexsyscz/security`, s CI).
 
 ## Plán pro 3.0 (změny rozbíjející zpětnou kompatibilitu)
 
