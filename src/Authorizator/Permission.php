@@ -1,39 +1,32 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Flexsyscz\Security\Authorizator;
 
 use Nette;
+use ReflectionClass;
 
 
-/**
- * @template T
- */
 class Permission extends Nette\Security\Permission
 {
 	/**
-	 * @param string $appDir
-	 * @param string $tempDir
-	 * @return Permission<T>
+	 * Adds all instantiable classes from $appDir implementing Nette\Security\Resource as resources.
 	 */
 	protected function loadResources(string $appDir, string $tempDir): self
 	{
-		$loader = new Nette\Loaders\RobotLoader();
+		$loader = new Nette\Loaders\RobotLoader;
 		$loader->addDirectory($appDir)
 			->setTempDirectory($tempDir)
 			->setAutoRefresh(false)
 			->register();
 
 		foreach (array_keys($loader->getIndexedClasses()) as $className) {
-			if (($interfaces = class_implements($className))) {
-				if (in_array(Nette\Security\Resource::class, $interfaces, true)) {
-					/** @var class-string $className */
-					$class = new \ReflectionClass($className);
-					if (!$class->isAbstract()) {
-						$this->addResource($className);
-					}
-				}
+			if (
+				is_subclass_of($className, Nette\Security\Resource::class)
+				&& !(new ReflectionClass($className))->isAbstract()
+				&& !interface_exists($className)
+				&& !$this->hasResource($className)
+			) {
+				$this->addResource($className);
 			}
 		}
 

@@ -5,3 +5,29 @@ parameters:
 	level: 9
 	paths:
 		- src
+		- tests
+	ignoreErrors:
+		-
+			# the directories are not used anymore, the parameters are kept for backward compatibility (removed in 3.0)
+			identifier: constructor.unusedParameter
+			path: src/Authorizator/EntityAuthorizator.php
+		-
+			# the trait supports presenters without flashError() too, the test presenter has it
+			identifier: function.alreadyNarrowedType
+			path: src/Authorizator/Traits/AccessControlList.php
+		-
+			# the attribute is used on a property intentionally, the test checks that it is not allowed
+			identifier: attribute.target
+			path: tests/Authorizator/AttributesTest.php
+		-
+			# fixture for RobotLoader, it must not be added as a resource
+			identifier: trait.unused
+			path: tests/Resources/Acl/ResourceIdentity.php
+		-
+			# in-memory mappers of Nextras ORM are not generic per entity
+			identifier: argument.type
+			path: tests/Resources/Orm/OrmFactory.php
+		-
+			# simulates a received signal, see TestPresenter::receiveSignal()
+			identifier: property.private
+			path: tests/Resources/TestPresenter.php
