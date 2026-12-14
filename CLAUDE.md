@@ -37,10 +37,10 @@ Společná pravidla knihoven (PHP verze, DressCode, CI, konvence, vydávání) j
 
 ## Stav projektu
 
-- Vydaná verze **v2.1.1** (tag na `main`, 2026-05-19). Tagy v2.x leží na `main`, větev `release/2.1` neexistuje. Řada 1.x je ve větvi `v1.0` (jméno koliduje s tagem `v1.0`).
-- Opravy pro **v2.2** (body A, B a C z analýzy níže) jsou ve větvi `fixes-2.2`, PR #1 na GitHubu (2026-12-14), CI zelené. `CHANGELOG.md` sekce 2.2 je „unreleased“.
+- Aktuální verze je **v2.2** (tag na `main`, vydaná 2026-12-14 přes PR #1), větev `release/2.2`. `branch-alias` `dev-main: 2.2-dev`. `framework` je na `^2.2`.
+- Starší tagy v2.x leží na `main`, větev `release/2.1` neexistuje. Řada 1.x je ve větvi `v1.0` (jméno koliduje s tagem `v1.0`).
+- Body z analýzy z 2026-12-14, které jdou udělat bez rozbití zpětné kompatibility, jsou hotové. Další změny zatím nejsou naplánované.
 - Změny se dělají ve vlastní větvi a do `main` jdou přes pull request na GitHubu.
-- Zbývá: merge PR #1, vydání v2.2 podle `../CLAUDE.md` (datum v `CHANGELOG.md`, tag `v2.2` na `main`, větev `release/2.2`), ve `framework` zvednout závislost na `^2.2`.
 
 ## Analýza kódu (2026-12-14)
 
