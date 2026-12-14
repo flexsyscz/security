@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Flexsyscz\Security\User;
 
@@ -12,22 +10,30 @@ use Nette;
 
 final class LoggedUser extends Nette\Security\User implements Injectable
 {
+	/** @var UsersFacade<covariant User> */
 	private UsersFacade $usersFacade;
 
 
+	/**
+	 * @param  UsersFacade<covariant User>  $usersFacade
+	 */
 	public function injectUsersFacade(UsersFacade $usersFacade): void
 	{
 		$this->usersFacade = $usersFacade;
 	}
 
 
+	/**
+	 * Returns the entity of the logged user, or null when the user is not logged in or does not exist.
+	 */
 	public function getEntity(): ?User
 	{
-		$user = $this->usersFacade->getRepository()->getById($this->getIdentity()?->getId());
-		if ($user instanceof User) {
-			return $user;
+		$id = $this->isLoggedIn() ? $this->getId() : null;
+		if ($id === null) {
+			return null;
 		}
 
-		return null;
+		$user = $this->usersFacade->getRepository()->getById($id);
+		return $user instanceof User ? $user : null;
 	}
 }
