@@ -38,7 +38,7 @@ Společná pravidla knihoven (PHP verze, DressCode, CI, konvence, vydávání) j
 ## Stav projektu
 
 - Aktuální verze je **v2.2** (tag na `main`, vydaná 2026-12-14 přes PR #1), větev `release/2.2`. `branch-alias` `dev-main: 2.2-dev`. `framework` je na `^2.2`.
-- Starší tagy v2.x leží na `main`, větev `release/2.1` neexistuje. Řada 1.x je ve větvi `v1.0` (jméno koliduje s tagem `v1.0`).
+- Starší tagy v2.x leží na `main`, větev `release/2.1` neexistuje. Řada 1.x je ve větvi `release/1.0`.
 - Body z analýzy z 2026-12-14, které jdou udělat bez rozbití zpětné kompatibility, jsou hotové. Další změny zatím nejsou naplánované.
 - Změny se dělají ve vlastní větvi a do `main` jdou přes pull request na GitHubu.
 
