@@ -20,7 +20,6 @@ use ReflectionMethod;
  *   component that receives it. It is allowed when it has no #[RequiredPermission] or the user has one of its privileges.
  * - The element (presenter class or its method) is allowed when the user has one of its privileges,
  *   or all privileges on the resource. A method without #[RequiredPermission] uses the privileges of the presenter class.
- *
  * @phpstan-require-extends Nette\Application\UI\Presenter
  * @phpstan-require-implements Nette\Security\Resource
  */

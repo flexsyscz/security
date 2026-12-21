@@ -13,7 +13,6 @@ use ReflectionFunctionAbstract;
  * Authorization of a presenter by roles. The element (presenter class or its method) is allowed when the user
  * is logged in and is in one of the roles given by #[AllowedRole] on it. A method without #[AllowedRole] uses the roles
  * of the presenter class.
- *
  * @phpstan-require-extends Presenter
  */
 trait RoleRequired
