@@ -7,7 +7,6 @@ use Nette\Application\UI\Presenter;
 
 /**
  * Authorization of a presenter: any logged-in user is allowed.
- *
  * @phpstan-require-extends Presenter
  */
 trait AuthenticationRequired
